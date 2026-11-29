@@ -1,37 +1,66 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171717"><title>صالون VIP</title>
-  <style>
-    *{box-sizing:border-box}body{margin:0;background:#101010;color:#f5f5f5;font-family:Tahoma,Arial,sans-serif;padding:20px}
-    main{max-width:560px;margin:30px auto;background:#1d1d1d;padding:24px;border-radius:18px;border:1px solid #393939}
-    h1{color:#d8b56d;text-align:center}p{line-height:1.8;color:#ddd}label{display:block;margin:14px 0 6px}
-    input,select,button{width:100%;padding:13px;border-radius:9px;border:1px solid #555;background:#292929;color:white;font-size:16px}
-    button{margin-top:20px;background:#b68c43;color:#111;border:0;font-weight:bold}
-    small{color:#bbb}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salon VIP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:#f5d78e;font-family:Arial,sans-serif;text-align:center}
+header{padding:35px 15px;background:#191919;border-bottom:2px solid #c49a45}
+h1{font-size:38px;margin:5px}
+main{max-width:500px;margin:30px auto;padding:25px;background:#202020;border:1px solid #c49a45;border-radius:15px}
+input,select,button{width:100%;padding:13px;margin:9px 0;border-radius:7px;font-size:16px}
+input,select{background:#111;color:white;border:1px solid #777}
+button{background:#c49a45;color:#111;border:0;font-weight:bold}
+p{color:#ddd}
+</style>
 </head>
-<body><main>
-  <h1>صالون VIP</h1><p>احجز موعدك بسهولة. مواعيد الحجز كل نصف ساعة من 12 ظهرًا حتى 2 صباحًا.</p>
-  <form id="bookingForm">
-    <label>الاسم</label><input id="name" required maxlength="80" placeholder="اكتب اسمك">
-    <label>رقم الهاتف</label><input id="phone" required inputmode="tel" maxlength="20" placeholder="رقم الهاتف">
-    <label>الخدمة</label><select id="service"><option value="haircut">حلاقة شعر</option><option value="beard">حلاقة ذقن</option><option value="both">شعر وذقن</option></select>
-    <label>التاريخ</label><input id="date" type="date" required>
-    <label>الوقت</label><select id="time" required></select>
-    <button type="submit">تأكيد الحجز</button>
-  </form><p id="message" role="status"></p><small>الأسعار وتأكيد الحجز النهائي يحددهما الصالون.</small>
+<body>
+<header>
+<h1>Salon VIP</h1>
+<p>أناقتك تبدأ من هنا</p>
+</header>
+<main>
+<h2>احجز موعدك</h2>
+<form id="booking">
+<input id="name" placeholder="الاسم بالكامل" required>
+<input id="phone" type="tel" placeholder="رقم الهاتف" required>
+<select id="service" required>
+<option value="">اختر الخدمة</option>
+<option>حلاقة شعر</option>
+<option>حلاقة ذقن</option>
+<option>شعر وذقن</option>
+</select>
+<input id="date" type="date" required>
+<select id="time" required>
+<option value="">اختر الموعد</option>
+</select>
+<button type="submit">تأكيد الحجز</button>
+</form>
+<p id="message">مواعيد العمل من 1 ظهرًا حتى 2 صباحًا</p>
 </main>
-<script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js';
-import { firebaseConfig } from './firebase-config.js';
-const app=initializeApp(firebaseConfig); const functions=getFunctions(app);
-const createBooking=httpsCallable(functions,'createBooking');
+<script>
 const time=document.getElementById('time');
-for(let h=12;h<=26;h++){for(let m of [0,30]){if(h===26&&m>0)continue;let hh=h%24;let label=`${String(hh).padStart(2,'0')}:${String(m).padStart(2,'0')}`;let opt=document.createElement('option');opt.value=label;opt.textContent=label;time.append(opt);}}
-document.getElementById('bookingForm').addEventListener('submit',async e=>{e.preventDefault();const msg=document.getElementById('message');msg.textContent='جارٍ إرسال الحجز...';
-try{const result=await createBooking({name:document.getElementById('name').value.trim(),phone:document.getElementById('phone').value.trim(),service:document.getElementById('service').value,date:document.getElementById('date').value,time:time.value});msg.textContent=result.data?.message||'تم إرسال طلب الحجز.';e.target.reset();}
-catch(err){msg.textContent='تعذر الحجز حاليًا. تأكد من إعداد Firebase ونشر وظيفة الحجز، ثم حاول مرة أخرى.';console.error(err);}});
-</script></body></html>
+for(let h=13;h<=23;h++){
+ for(let m of [0,30]){
+  time.add(new Option(
+  `${h%12||12}:${m===0?'00':'30'} ${h<12?'صباحًا':'مساءً'}`,
+  `${h}:${m===0?'00':'30'}`));
+ }
+}
+for(let h=0;h<=2;h++){
+ for(let m of [0,30]){
+  if(h===2&&m===30)continue;
+  time.add(new Option(`${h||12}:${m===0?'00':'30'} صباحًا`,
+  `${h}:${m===0?'00':'30'}`));
+ }
+}
+document.getElementById('booking').addEventListener('submit',e=>{
+ e.preventDefault();
+ document.getElementById('message').textContent=
+ 'تم تسجيل بيانات الحجز في النموذج. يرجى التواصل مع الصالون لتأكيد الموعد.';
+});
+</script>
+</body>
+</html>
