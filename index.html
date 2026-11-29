@@ -122,16 +122,16 @@ button:hover {
       placeholder="رقم الموبايل"
     >
 
-    <label>الخدمة</label>
-    <select id="service" required>
-      <option value="">اختر الخدمة</option>
-      <option>حلاقة شعر</option>
-      <option>حلاقة ذقن</option>
-      <option>شعر وذقن</option>
-      <option>تنظيف بشرة عادي</option>
-      <option>تنظيف بشرة عميق</option>
-      <option>ماسك وترطيب البشرة</option>
-    </select>
+    <label>الخدمات (يمكن اختيار أكثر من خدمة)</label>
+<select id="service" multiple required size="6">
+  <option value="حلاقة شعر">حلاقة شعر</option>
+  <option value="حلاقة ذقن">حلاقة ذقن</option>
+  <option value="شعر وذقن">شعر وذقن</option>
+  <option value="تنظيف بشرة عادي">تنظيف بشرة عادي</option>
+  <option value="تنظيف بشرة عميق">تنظيف بشرة عميق</option>
+  <option value="ماسك وترطيب البشرة">ماسك وترطيب البشرة</option>
+</select>
+<p class="note">للاختيار المتعدد اضغط على الخدمات المطلوبة.</p>
 
     <label>تاريخ الحجز</label>
     <input
