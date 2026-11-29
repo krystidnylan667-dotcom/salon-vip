@@ -1,66 +1,203 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Salon VIP</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#111;color:#f5d78e;font-family:Arial,sans-serif;text-align:center}
-header{padding:35px 15px;background:#191919;border-bottom:2px solid #c49a45}
-h1{font-size:38px;margin:5px}
-main{max-width:500px;margin:30px auto;padding:25px;background:#202020;border:1px solid #c49a45;border-radius:15px}
-input,select,button{width:100%;padding:13px;margin:9px 0;border-radius:7px;font-size:16px}
-input,select{background:#111;color:white;border:1px solid #777}
-button{background:#c49a45;color:#111;border:0;font-weight:bold}
-p{color:#ddd}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #111;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 35px 15px;
+  background: #080808;
+  border-bottom: 2px solid #c9a34a;
+}
+
+h1 {
+  color: #d6b45b;
+  font-size: 36px;
+  margin: 0;
+}
+
+header p {
+  color: #ccc;
+}
+
+main {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 25px;
+}
+
+h2 {
+  text-align: center;
+  color: #d6b45b;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+input, select {
+  background: #222;
+  color: white;
+  border: 1px solid #555;
+}
+
+button {
+  margin-top: 22px;
+  background: #c9a34a;
+  color: #111;
+  border: 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e4c46f;
+}
+
+.note {
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+#message {
+  color: #e5c66b;
+  text-align: center;
+  margin-top: 18px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>Salon VIP</h1>
-<p>أناقتك تبدأ من هنا</p>
+  <h1>Salon VIP</h1>
+  <p>أناقة تليق بك</p>
 </header>
+
 <main>
-<h2>احجز موعدك</h2>
-<form id="booking">
-<input id="name" placeholder="الاسم بالكامل" required>
-<input id="phone" type="tel" placeholder="رقم الهاتف" required>
-<select id="service" required>
-<option value="">اختر الخدمة</option>
-<option>حلاقة شعر</option>
-<option>حلاقة ذقن</option>
-<option>شعر وذقن</option>
-</select>
-<input id="date" type="date" required>
-<select id="time" required>
-<option value="">اختر الموعد</option>
-</select>
-<button type="submit">تأكيد الحجز</button>
-</form>
-<p id="message">مواعيد العمل من 1 ظهرًا حتى 2 صباحًا</p>
+
+  <h2>احجز موعدك</h2>
+
+  <form id="bookingForm">
+
+    <label>الاسم</label>
+    <input
+      id="name"
+      type="text"
+      required
+      maxlength="80"
+      placeholder="اكتب اسمك"
+    >
+
+    <label>رقم الهاتف</label>
+    <input
+      id="phone"
+      type="tel"
+      required
+      placeholder="رقم الموبايل"
+    >
+
+    <label>الخدمة</label>
+    <select id="service" required>
+      <option value="">اختر الخدمة</option>
+      <option>حلاقة شعر</option>
+      <option>حلاقة ذقن</option>
+      <option>شعر وذقن</option>
+      <option>تنظيف بشرة عادي</option>
+      <option>تنظيف بشرة عميق</option>
+      <option>ماسك وترطيب البشرة</option>
+    </select>
+
+    <label>تاريخ الحجز</label>
+    <input
+      id="date"
+      type="date"
+      required
+    >
+
+    <label>الموعد</label>
+    <select id="time" required>
+      <option value="">اختر الموعد</option>
+    </select>
+
+    <button type="submit">إرسال طلب الحجز</button>
+
+  </form>
+
+  <p id="message"></p>
+
+  <p class="note">
+    مواعيد العمل من الساعة 1 ظهرًا حتى 2 صباحًا
+  </p>
+
 </main>
+
 <script>
-const time=document.getElementById('time');
-for(let h=13;h<=23;h++){
- for(let m of [0,30]){
-  time.add(new Option(
-  `${h%12||12}:${m===0?'00':'30'} ${h<12?'صباحًا':'مساءً'}`,
-  `${h}:${m===0?'00':'30'}`));
- }
+
+const timeSelect = document.getElementById("time");
+
+for (let minutes = 13 * 60; minutes <= 26 * 60; minutes += 30) {
+
+  const hour = Math.floor(minutes / 60) % 24;
+  const minute = minutes % 60;
+
+  const value =
+    String(hour).padStart(2, "0") + ":" +
+    String(minute).padStart(2, "0");
+
+  const option = document.createElement("option");
+
+  option.value = value;
+  option.textContent = value;
+
+  timeSelect.appendChild(option);
 }
-for(let h=0;h<=2;h++){
- for(let m of [0,30]){
-  if(h===2&&m===30)continue;
-  time.add(new Option(`${h||12}:${m===0?'00':'30'} صباحًا`,
-  `${h}:${m===0?'00':'30'}`));
- }
-}
-document.getElementById('booking').addEventListener('submit',e=>{
- e.preventDefault();
- document.getElementById('message').textContent=
- 'تم تسجيل بيانات الحجز في النموذج. يرجى التواصل مع الصالون لتأكيد الموعد.';
+
+const dateInput = document.getElementById("date");
+
+const today = new Date();
+const localDate =
+  today.getFullYear() + "-" +
+  String(today.getMonth() + 1).padStart(2, "0") + "-" +
+  String(today.getDate()).padStart(2, "0");
+
+dateInput.min = localDate;
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  document.getElementById("message").textContent =
+    "تم استلام طلبك في النموذج. الحجز غير مؤكد حتى يتواصل معك الصالون.";
+
 });
+
 </script>
+
 </body>
 </html>
